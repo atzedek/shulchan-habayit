@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שולחן הבית</title>
+<meta name="description" content="ערבי פוקר בבתים של חברים: רואים שולחנות באזור, מצטרפים, פותחים שולחן ומנהלים את הקופה.">
+<meta property="og:title" content="שולחן הבית">
+<meta property="og:description" content="ערבי פוקר בבתים של חברים. היכנסו, ראו שולחנות באזור ובקשו להצטרף.">
+<meta property="og:image" content="https://shulchan-habayit.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://shulchan-habayit.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4a34">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e9,#0d1411);--card:light-dark(#fff,#15201b);--ink:light-dark(#13201a,#edf1ec);--mute:light-dark(#5b6962,#9fb0a7);--line:light-dark(#e2ddd0,#28362f);--red:light-dark(#c8243a,#ff6275);--gold:#e9c46a;--go:light-dark(#0f4a34,#3fbf86)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h2,h3,h4{margin:0 0 6px;line-height:1.2}h3{font-size:19px}h4{font-size:15px;margin-top:16px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(rgba(8,40,28,.35),rgba(8,40,28,.55)),url(/img/felt.webp) center/cover,#0f4a34;color:#f3efe4;padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:14px;padding:20px 0 8px}
+.top h1{margin:0;line-height:0}.top h1 img{height:clamp(52px,13vw,72px);width:auto;display:block}
+.top p{margin:4px 0 0;color:#cfe0d6;font-size:16px}
+.hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.ill{display:block;width:min(240px,70%);height:auto;margin:0 auto 8px;border-radius:12px}
+nav{display:flex;gap:4px;padding-top:10px}nav[hidden]{display:none}
+nav a{flex:1;text-align:center;color:#dbe8e0;text-decoration:none;padding:12px 4px;border-radius:14px 14px 0 0;font-weight:700;font-size:15px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.status{font-size:13px;color:var(--mute);padding:10px 0 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;color:inherit;text-decoration:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.when{font-weight:800;color:var(--red);font-size:15px}
+.ttl{font-size:20px;font-weight:800;margin:2px 0}
+.big{font-size:clamp(26px,6.5vw,36px);line-height:1.1;margin:4px 0}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--go)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line)}
+.tag.host{background:var(--gold);color:#2a2100}
+.tag.ok{background:light-dark(#d7efe2,#1d4a35);color:light-dark(#0f4a34,#bff0d6)}
+.tag.wait{border:1.5px dashed var(--red);background:none;color:var(--red)}
+.tag.full{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid transparent;background:var(--red);color:#fff;font-weight:800;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:6px 14px;font-size:15px}
+.btn[disabled]{opacity:.35;cursor:default}
+.filters{margin-top:12px}.filters label{font-weight:700}.filters select{flex:1}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.f{display:grid;gap:4px;margin:12px 0}.f label{font-weight:700;font-size:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g2 .f{margin:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.fact b{display:block;font-size:19px;line-height:1.2}.fact span{font-size:13px;color:var(--mute)}
+.p,.lg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.p .n,.lg .n{flex:1 1 130px;font-weight:700}
+.x{border:0;background:none;color:var(--mute);font-size:18px;min-width:44px;min-height:44px}
+.out{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.out input{width:100px}
+.tot{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:2px solid var(--ink);margin-top:4px}
+.tr{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.amt{font-weight:800;color:var(--red);white-space:nowrap}
+.warn{background:light-dark(#fff3cd,#3a3214);padding:10px 12px;border-radius:10px;font-size:15px}
+.back{display:inline-block;padding:12px 0 0;color:var(--mute);text-decoration:none;font-weight:700}
+.sec{font-size:15px;color:var(--mute);margin:20px 0 0}
+.empty{text-align:center;padding:28px 16px}
+.addr{font-size:18px;font-weight:700;margin:0 0 6px}
+.money{font-variant-numeric:tabular-nums}
+.welcome{padding:28px 18px}
+details summary{cursor:pointer;font-weight:700;padding:8px 0}
+#toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:auto;max-width:480px;background:#13201a;color:#fff;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;z-index:9}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top">
+<div><h1><img src="/img/logo-dark.png" alt="שולחן הבית" width="750" height="200"></h1><p>ערבי פוקר בבתים של חברים</p></div>
+</div>
+<nav id="nav"><a href="#near">משחקים באזור</a><a href="#mine">השולחנות שלי</a><a href="#new">+ שולחן חדש</a></nav>
+</div></header>
+<main class="wrap"><div class="status" id="status"></div><div id="view"><p class="meta" style="padding:20px 0">טוען…</p></div><div style="height:40px"></div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const API='https://gxayoyxfhlvpvxosprim.supabase.co',KEY='sb_publishable_uOndkHfor-WteyFzLYeMVQ_0CGAsqmS';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayS=()=>ymd(new Date());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const when=(s,t,e)=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);const l=s===todayS()?'היום':s===plus(1)?'מחר':'יום '+DAYS[dt.getDay()]+' '+d+'.'+m;return l+(t?' · '+t+(e?' עד '+e:''):'')};
+const GAMES={nlh:'טקסס הולדם',plo:'אומהה',mix:'משולב'};
+const REG={
+ 'השרון':['נתניה','כפר יונה','חדרה','פרדס חנה כרכור','אבן יהודה','תל מונד','קדימה צורן','כפר סבא','רעננה','הוד השרון','הרצליה','רמת השרון','טייבה','טירה','קלנסווה'],
+ 'תל אביב וגוש דן':['תל אביב','רמת גן','גבעתיים','בני ברק','חולון','בת ים','אור יהודה','קריית אונו','גבעת שמואל'],
+ 'מרכז':['פתח תקווה','ראש העין','אלעד','ראשון לציון','רחובות','נס ציונה','יבנה','גדרה','לוד','רמלה','מודיעין','שוהם','יהוד','באר יעקב'],
+ 'חיפה והקריות':['חיפה','קריית אתא','קריית ביאליק','קריית מוצקין','קריית ים','נשר','טירת כרמל','זכרון יעקב','אור עקיבא'],
+ 'צפון':['נהריה','עכו','כרמיאל','צפת','טבריה','עפולה','נצרת','נוף הגליל','יוקנעם','קריית שמונה'],
+ 'ירושלים והסביבה':['ירושלים','בית שמש','מבשרת ציון','מעלה אדומים','גבעת זאב'],
+ 'דרום':['אשדוד','אשקלון','קריית גת','קריית מלאכי','באר שבע','נתיבות','אופקים','שדרות','דימונה','ערד','אילת']};
+const regionOf=c=>Object.keys(REG).find(r=>REG[r].includes(c))||'';
+const place=t=>t.city?t.city+', '+t.area:t.area;
+const nis=n=>Math.round(+n||0).toLocaleString('he-IL')+' ₪';
+const ERR={date_in_past:'התאריך כבר עבר',not_host:'רק המארח יכול לעשות את זה',bad_amount:'סכום לא תקין',too_many:'יותר מדי כניסות לשחקן אחד'};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let ME=store.get('sh_me'),LIST=null,CUR=null,area=store.get('sh_area')||'',city=store.get('sh_city')||'',delC=null,busy=false;
+if(area&&!REG[area])area='';
+
+async function rpc(fn,args){
+ const r=await fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+ const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(_){}
+ if(!r.ok){const m=(j&&j.message)||'error';if(m==='not_authorized'){ME=null;store.set('sh_me',null)}throw new Error(m)}
+ return j}
+const auth=()=>({p_id:ME.id,p_secret:ME.secret});
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
+const oops=e=>{toast(ERR[e&&e.message]||(e&&/fetch/i.test(e.message)?'אין חיבור לרשת':'משהו השתבש. נסה שוב.'));if(!ME)render(true)};
+function copy(s){const p=navigator.clipboard&&navigator.clipboard.writeText(s);if(!p){toast('ההעתקה נחסמה בדפדפן הזה');return}p.then(()=>toast('הועתק'),()=>toast('ההעתקה נחסמה בדפדפן הזה'))}
+
+async function loadList(){LIST=await rpc('list_tables',auth())}
+async function loadTable(id){if(!/^[0-9a-f-]{36}$/.test(id)){CUR={id,missing:true};return}const t=await rpc('get_table',{...auth(),p_table:id});CUR=t||{id,missing:true}}
+async function refresh(){if(!ME)return;const [v,id]=route();try{await Promise.all([loadList(),v==='table'?loadTable(id):null])}catch(e){if(!ME)return render(true)}render()}
+async function act(fn,args,after){if(busy)return;busy=true;try{await rpc(fn,{...auth(),...args});if(after)after();await refresh()}catch(e){oops(e)}finally{busy=false}}
+
+function settle(rows){
+ const cr=rows.filter(r=>r.net>0).map(r=>({...r})).sort((a,b)=>b.net-a.net);
+ const dr=rows.filter(r=>r.net<0).map(r=>({...r,net:-r.net})).sort((a,b)=>b.net-a.net);
+ const out=[];let i=0,j=0;
+ while(i<dr.length&&j<cr.length){const x=Math.min(dr[i].net,cr[j].net);if(x>=1)out.push([dr[i].name,cr[j].name,Math.round(x)]);dr[i].net-=x;cr[j].net-=x;if(dr[i].net<1)i++;if(cr[j].net<1)j++}
+ return out}
+function calc(t){
+ const L=t.players.filter(p=>p.status==='host'||p.status==='approved').map(p=>{const b=(p.buys||[]).map(Number),sum=b.reduce((a,c)=>a+c,0),has=p.cash_out!=null;return{p,b,sum,has,name:p.name}});
+ const tin=L.reduce((a,r)=>a+r.sum,0),tout=L.reduce((a,r)=>a+(r.has?+r.p.cash_out:0),0),all=L.length>0&&L.every(r=>r.has);
+ return{L,tin,tout,all,any:L.some(r=>r.has),tr:all?settle(L.map(r=>({name:r.name,net:+r.p.cash_out-r.sum}))):[]}}
+const link=id=>location.origin+'/#t-'+id;
+const inviteText=t=>'♠ '+t.title+'\n'+when(t.game_date,t.game_time,t.end_time)+' · '+place(t)+'\n'+(GAMES[t.game]||'')+', בליינדים '+t.blinds+', כניסה '+nis(t.min_buy)+' עד '+nis(t.max_buy)+'\nנשארו '+Math.max(0,t.seats-t.taken)+' מקומות. לבקשת הצטרפות:\n'+link(t.id);
+const setText=t=>{const c=calc(t);return 'סיכום '+t.title+' ('+when(t.game_date)+')\n'+(c.tr.length?c.tr.map(([a,b,x])=>a+' מעביר ל'+b+': '+nis(x)).join('\n'):'כולם יצאו מאוזנים.')};
+
+function card(t){const k=+t.taken,s=+t.seats,m=t.my_status;
+ const tag=t.is_host?'<span class="tag host">אתה המארח</span>':m==='approved'?'<span class="tag ok">רשום</span>':m==='pending'?'<span class="tag wait">ממתין לאישור</span>':k>=s?'<span class="tag full">מלא</span>':'';
+ return `<a class="card" href="#t-${esc(t.id)}"><div class="row"><span class="when">${esc(when(t.game_date,t.game_time,t.end_time))}</span>${tag}</div>
+ <div class="ttl">${esc(t.title)}</div>
+ <p class="meta">${esc(place(t))} · ${esc(GAMES[t.game]||'')} · בליינדים ${esc(t.blinds)} · כניסה ${nis(t.min_buy)} עד ${nis(t.max_buy)}</p>
+ <div class="bar"><i style="width:${Math.min(100,k/s*100)}%"></i></div><p class="meta">${k} מתוך ${s} מקומות תפוסים · מארח: ${esc(t.host_name)}</p></a>`}
+
+function welcome(){
+ return `<section class="card welcome"><img class="hero" src="/img/hero.webp" alt="חברים משחקים פוקר סביב שולחן בבית" width="1280" height="720"><h2 class="big">ברוך הבא</h2><p>איך החבר׳ה קוראים לך? השם יופיע למארחים ולשחקנים בשולחן.</p>
+ <form id="reg"><div class="f"><label for="rn">השם שלך</label><input id="rn" name="n" required maxlength="40" autocomplete="nickname" placeholder="למשל: אבי מכפר יונה"></div><button class="btn">כניסה</button></form>
+ <details style="margin-top:16px"><summary>כבר נרשמתי בטלפון אחר</summary><form id="code" class="row"><input name="c" required placeholder="הדבק כאן את קוד ההעברה" aria-label="קוד העברה" style="flex:1 1 200px;width:auto"><button class="btn alt sm">התחבר</button></form></details></section>`}
+
+function nearView(){
+ if(!LIST)return '<p class="meta" style="padding:20px 0">טוען…</p>';
+ const up=LIST.filter(t=>t.game_date>=todayS()),inA=up.filter(t=>!area||t.area===area);
+ const cities=[...new Set(inA.map(t=>t.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'he'));if(city&&!cities.includes(city))cities.push(city);
+ const list=inA.filter(t=>!city||t.city===city);
+ return `<div class="filters g2"><div class="f"><label for="af">אזור</label><select id="af"><option value="">כל הארץ</option>${Object.keys(REG).map(a=>`<option${a===area?' selected':''}>${esc(a)}</option>`).join('')}</select></div>
+ <div class="f"><label for="cf">עיר</label><select id="cf"><option value="">כל הערים</option>${cities.map(c=>`<option${c===city?' selected':''}>${esc(c)}</option>`).join('')}</select></div></div>`+
+ (list.length?list.map(card).join(''):`<div class="card empty"><img class="ill" src="/img/empty.webp" alt="" width="560" height="496"><h3>אין כרגע משחקים${city?' ב'+esc(city):area?' באזור '+esc(area):''}</h3><p class="meta">אפשר לפתוח שולחן ולהזמין את החבר׳ה.</p><p><a class="btn" href="#new">פתח שולחן</a></p></div>`)}
+
+function mineView(){
+ if(!LIST)return '<p class="meta" style="padding:20px 0">טוען…</p>';
+ const mine=LIST.filter(t=>t.is_host||t.my_status),up=mine.filter(t=>t.game_date>=todayS()),past=mine.filter(t=>t.game_date<todayS()).reverse();
+ let h=mine.length?(up.length?'<h2 class="sec">הבאים</h2>'+up.map(card).join(''):'')+(past.length?'<h2 class="sec">קודמים</h2>'+past.map(card).join(''):'')
+  :`<div class="card empty"><img class="ill" src="/img/empty.webp" alt="" width="560" height="496"><h3>עוד אין לך שולחנות</h3><p class="meta">פתח שולחן משלך או הצטרף למשחק באזור.</p><div class="row" style="justify-content:center"><a class="btn" href="#new">פתח שולחן</a><a class="btn alt" href="#near">משחקים באזור</a></div></div>`;
+ h+=`<section class="card"><h3>הפרופיל שלי</h3><form id="nm" class="row"><input name="n" required maxlength="40" value="${esc(ME.name)}" aria-label="השם שלך" style="flex:1 1 180px;width:auto"><button class="btn alt sm">שמור שם</button></form>
+ <details style="margin-top:10px"><summary>מעבר לטלפון אחר</summary><p class="meta">העתק את הקוד והדבק אותו בטלפון החדש, במסך הכניסה. אל תשתף אותו עם אחרים.</p><button class="btn alt sm" data-act="mycode">העתק קוד העברה</button></details></section>`;
+ return h}
+
+const cityOpts=a=>(a?REG[a]||[]:Object.values(REG).flat()).map(c=>`<option value="${esc(c)}">`).join('');
+function newView(){const d=todayS();
+ return `<form id="nf" class="card"><h2>שולחן חדש</h2>
+ <div class="f"><label for="f1">שם השולחן</label><input id="f1" name="title" required maxlength="60" placeholder="למשל: הערב הקבוע של חמישי"></div>
+ <div class="f"><label for="f2">תאריך</label><input type="date" id="f2" name="date" required value="${d}" min="${d}"></div>
+ <div class="g2"><div class="f"><label for="f3">שעת התחלה</label><input type="time" id="f3" name="time" required value="21:00"></div><div class="f"><label for="f3e">שעת סיום</label><input type="time" id="f3e" name="end" value="01:00"></div></div>
+ <div class="g2"><div class="f"><label for="f4">אזור</label><select id="f4" name="area" required><option value="">בחר אזור</option>${Object.keys(REG).map(a=>`<option${a===area?' selected':''}>${esc(a)}</option>`).join('')}</select></div>
+ <div class="f"><label for="f4c">עיר</label><input id="f4c" name="city" list="cl" required maxlength="40" value="${esc(city)}" placeholder="בחר או הקלד" autocomplete="off"><datalist id="cl">${cityOpts(area)}</datalist></div></div>
+ <div class="g2"><div class="f"><label for="f5">משחק</label><select id="f5" name="game">${Object.entries(GAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="f"><label for="f6">בליינדים</label><input id="f6" name="blinds" value="5/10" required maxlength="20"></div></div>
+ <div class="g2" style="margin-top:12px"><div class="f"><label for="f7">כניסה מינימלית ₪</label><input id="f7" type="number" name="minBuy" value="200" min="0" max="1000000" inputmode="numeric"></div><div class="f"><label for="f8">כניסה מקסימלית ₪</label><input id="f8" type="number" name="maxBuy" value="600" min="0" max="1000000" inputmode="numeric"></div></div>
+ <div class="f"><label for="f9">מספר מקומות, כולל אותך</label><input id="f9" type="number" name="seats" value="8" min="2" max="12" inputmode="numeric"></div>
+ <div class="f"><label for="f10">כתובת</label><input id="f10" name="address" maxlength="120" placeholder="רחוב, מספר, עיר"><span class="meta">מוצגת רק לשחקנים שאישרת.</span></div>
+ <div class="f"><label for="f11">הערות לשחקנים</label><textarea id="f11" name="notes" rows="3" maxlength="300" placeholder="חניה, אוכל, קוד לשער"></textarea></div>
+ <button class="btn">פתח את השולחן</button></form>`}
+
+function tableView(id){
+ const t=CUR&&CUR.id===id?CUR:null;
+ if(!t)return '<a class="back" href="#near">→ חזרה</a><p class="meta" style="padding:20px 0">טוען…</p>';
+ if(t.missing)return '<a class="back" href="#near">→ חזרה</a><div class="card empty"><h3>השולחן לא נמצא</h3><p class="meta">ייתכן שהמארח מחק אותו.</p></div>';
+ const host=t.is_host,m=t.my_status,inG=t.in_game,k=+t.taken,s=+t.seats;
+ const seated=t.players.filter(p=>p.status==='host'||p.status==='approved'),pend=t.players.filter(p=>p.status==='pending'&&!p.me);
+ const D=p=>`data-s="${esc(p.id)}"`;
+ let h=`<a class="back" href="${host||m?'#mine':'#near'}">→ חזרה</a>
+ <section class="card"><div class="when">${esc(when(t.game_date,t.game_time,t.end_time))}</div><h2 class="big">${esc(t.title)}</h2><p class="meta">${esc(place(t))} · מארח: ${esc(t.host_name)}</p>
+ <div class="facts"><div class="fact"><b>${esc(t.blinds)}</b><span>בליינדים</span></div><div class="fact"><b>${esc(GAMES[t.game]||'')}</b><span>משחק</span></div><div class="fact"><b class="money">${nis(t.min_buy)} עד ${nis(t.max_buy)}</b><span>כניסה</span></div><div class="fact"><b>${k} מתוך ${s}</b><span>מקומות תפוסים</span></div></div>
+ <div class="bar"><i style="width:${Math.min(100,k/s*100)}%"></i></div></section>`;
+ if(!host)h+='<section class="card">'+(!m?(k>=s?'<p><b>השולחן מלא.</b> אפשר להיכנס לרשימת ההמתנה.</p><button class="btn alt" data-act="join">בקש מקום בהמתנה</button>':'<button class="btn" data-act="join">בקש להצטרף</button>')
+  :m==='pending'?'<p><b>הבקשה שלך נשלחה.</b> המארח יאשר בקרוב.</p><button class="btn alt sm" data-act="leave">בטל בקשה</button>'
+  :m==='approved'?'<p><b>אתה רשום לשולחן.</b></p><button class="btn alt sm" data-act="leave">לא אגיע</button>'
+  :'<p class="meta">המארח לא אישר את הבקשה הפעם.</p>')+'</section>';
+ h+='<section class="card"><h3>איפה</h3>'+(inG?(t.address?`<p class="addr">${esc(t.address)}</p><p><a class="btn alt sm" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a></p>`:'<p class="meta">המארח עוד לא הוסיף כתובת.</p>')+(t.notes?`<p class="meta">${esc(t.notes)}</p>`:''):'<p class="meta">הכתובת והפרטים המלאים יוצגו אחרי שהמארח יאשר אותך.</p>')+'</section>';
+ h+='<section class="card"><h3>שחקנים</h3>'+seated.map(p=>`<div class="p"><span class="n">${esc(p.name)}${p.me?' (אני)':''}</span>${p.status==='host'?'<span class="tag host">מארח</span>':p.guest?'<span class="tag">אורח</span>':''}${host&&p.status!=='host'?`<button class="x" data-act="remove" ${D(p)} aria-label="הסר את ${esc(p.name)}">✕</button>`:''}</div>`).join('');
+ if(host&&pend.length)h+='<h4>מחכים לאישור</h4>'+pend.map(p=>`<div class="p"><span class="n">${esc(p.name)}</span><button class="btn sm" data-act="approve" ${D(p)}>אשר</button><button class="btn alt sm" data-act="decline" ${D(p)}>דחה</button></div>`).join('');
+ else if(!host&&t.pending_count>0)h+=`<p class="meta" style="margin-top:8px">${t.pending_count} ממתינים לאישור המארח</p>`;
+ if(host)h+='<form id="gf" class="row" style="margin-top:10px"><input name="g" maxlength="40" placeholder="הוסף אורח לפי שם" aria-label="שם האורח" style="flex:1 1 160px;width:auto"><button class="btn alt sm">הוסף</button></form>';
+ h+='</section>';
+ if(inG){const c=calc(t),step=+t.min_buy||100;
+  h+=`<section class="card"><h3>קופה</h3><p class="meta">${host?'כל לחיצה על הפלוס רושמת כניסה. בסוף הערב מזינים כמה כל אחד יצא.':'המארח מעדכן את הקופה.'}</p>`+
+  c.L.map(r=>`<div class="lg"><div class="n">${esc(r.name)}<p class="meta">${r.b.length} כניסות · ${nis(r.sum)}</p></div>${host?`<button class="btn sm" data-act="buy" ${D(r.p)} aria-label="כניסה נוספת ל${esc(r.name)}">+${step}</button><button class="btn alt sm" data-act="unbuy" ${D(r.p)} ${r.b.length?'':'disabled'}>בטל</button><label class="out">יצא עם<input type="number" inputmode="numeric" min="0" data-act="out" ${D(r.p)} value="${r.has?esc(r.p.cash_out):''}"></label>`:`<span class="money">${r.has?'יצא עם '+nis(r.p.cash_out):''}</span>`}</div>`).join('')+
+  `<div class="tot"><span>בקופה: <b class="money">${nis(c.tin)}</b></span><span>יצאו: <b class="money">${nis(c.tout)}</b></span></div>`;
+  if(c.all){const d=c.tout-c.tin;
+   if(Math.abs(d)>=1)h+=`<p class="warn">יש פער של ${nis(Math.abs(d))} בין הקופה לסכומי היציאה (${d>0?'יצא יותר ממה שנכנס':'יצא פחות ממה שנכנס'}). כדאי לבדוק לפני ההתחשבנות.</p>`;
+   h+='<h4>מי מעביר למי</h4>'+(c.tr.length?c.tr.map(([a,b,x])=>`<div class="tr"><span><b>${esc(a)}</b> מעביר ל<b>${esc(b)}</b></span><span class="amt">${nis(x)}</span></div>`).join(''):'<p class="meta">כולם יצאו מאוזנים.</p>')+'<p><button class="btn alt sm" data-act="copyset">העתק סיכום לוואטסאפ</button></p>'}
+  else if(c.any)h+='<p class="meta">מי מעביר למי יוצג כשלכל השחקנים יהיה סכום יציאה.</p>';
+  h+='</section>'}
+ h+=`<section class="card"><h3>הזמנת חברים</h3><p class="meta">ההזמנה כוללת קישור ישיר לשולחן. מי שנכנס רואה את הפרטים ויכול לבקש להצטרף.</p><div class="row" style="margin-top:8px"><button class="btn sm" data-act="copyinv">העתק הזמנה</button><a class="btn alt sm" href="https://wa.me/?text=${encodeURIComponent(inviteText(t))}" target="_blank" rel="noopener">שלח בוואטסאפ</a></div></section>`;
+ if(host)h+=delC===id?'<div class="card"><p><b>למחוק את השולחן?</b> כל הנתונים שלו יימחקו.</p><div class="row"><button class="btn sm" data-act="del">כן, מחק</button><button class="btn alt sm" data-act="delno">ביטול</button></div></div>':'<p><button class="btn alt sm" data-act="delask">מחק שולחן</button></p>';
+ return h}
+
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('t-'))return['table',h.slice(2)];return[['mine','new'].includes(h)?h:'near']};
+const typing=()=>{const a=document.activeElement;return !!a&&$('#view').contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)};
+let lastH=null,pending=false,lastWho=null;
+function render(force){
+ const h=location.hash,[v,id]=route(),who=!!ME;
+ if(!force&&h===lastH&&who===lastWho&&typing()){pending=true;return}
+ if(!force&&v==='new'&&h===lastH&&who===lastWho&&$('#nf'))return;
+ pending=false;lastH=h;lastWho=who;
+ $('#nav').hidden=!ME;
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('#status').textContent=ME?'מחובר בתור '+ME.name:'';
+ $('#view').innerHTML=!ME?welcome():v==='table'?tableView(id):v==='mine'?mineView():v==='new'?newView():nearView();
+}
+
+let pollT;
+function schedule(){clearTimeout(pollT);pollT=setTimeout(async()=>{if(document.visibilityState==='visible'&&ME&&!busy)await refresh();schedule()},route()[0]==='table'?8000:30000)}
+addEventListener('hashchange',()=>{delC=null;render(true);scrollTo(0,0);refresh();schedule()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!typing())render()},0));
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT'||b.disabled)return;
+ const a=b.dataset.act,s=b.dataset.s,id=route()[1],t=CUR;
+ if(a==='join')act('join_table',{p_table:id},()=>toast('הבקשה נשלחה למארח'));
+ else if(a==='leave')act('leave_table',{p_table:id});
+ else if(['approve','decline','remove','unbuy'].includes(a))act('seat_action',{p_seat:s,p_action:a});
+ else if(a==='buy')act('seat_action',{p_seat:s,p_action:'buy',p_amount:+t.min_buy||100});
+ else if(a==='copyinv')copy(inviteText(t));
+ else if(a==='copyset')copy(setText(t));
+ else if(a==='mycode')copy(ME.id+'.'+ME.secret);
+ else if(a==='delask'){delC=id;render(true)}
+ else if(a==='delno'){delC=null;render(true)}
+ else if(a==='del')act('delete_table',{p_table:id},()=>{delC=null;location.hash='mine'});
+});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='af'){area=el.value;city='';store.set('sh_area',area);store.set('sh_city','');render(true);return}
+ if(el.id==='cf'){city=el.value;store.set('sh_city',city);render(true);return}
+ if(el.id==='f4'){$('#cl').innerHTML=cityOpts(el.value);const c=$('#f4c');if(c.value&&regionOf(c.value)&&regionOf(c.value)!==el.value)c.value='';return}
+ if(el.id==='f4c'){const r=regionOf(el.value.trim());if(r&&!$('#f4').value)$('#f4').value=r;return}
+ if(el.dataset.act==='out')act('seat_action',{p_seat:el.dataset.s,p_action:'out',p_amount:el.value===''?null:Math.max(0,Math.round(+el.value))});
+});
+document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault();if(busy)return;
+ if(f.id==='reg'){const n=f.n.value.trim();if(!n)return;busy=true;try{ME=await rpc('register',{p_name:n});store.set('sh_me',ME);busy=false;render(true);await refresh();schedule()}catch(x){busy=false;oops(x)}return}
+ if(f.id==='code'){const [i,sec]=f.c.value.trim().split('.');busy=true;try{const tmp={id:i,secret:sec,name:''};ME=tmp;await rpc('list_tables',auth());ME=tmp;store.set('sh_me',ME);busy=false;render(true);await refresh();schedule();toast('התחברת. אפשר לעדכן את השם בפרופיל.')}catch(x){ME=null;busy=false;toast('הקוד לא תקין')}return}
+ if(f.id==='nm'){const n=f.n.value.trim();if(!n)return;document.activeElement.blur();act('set_name',{p_name:n},()=>{ME.name=n;store.set('sh_me',ME);toast('השם עודכן')});return}
+ if(f.id==='gf'){const n=f.g.value.trim();if(!n)return;document.activeElement.blur();act('add_guest',{p_table:route()[1],p_name:n});return}
+ if(f.id!=='nf')return;
+ const v=Object.fromEntries(new FormData(f));area=v.area.trim();city=v.city.trim();store.set('sh_area',area);store.set('sh_city',city);
+ busy=true;
+ try{const id=await rpc('create_table',{...auth(),p_title:v.title.trim(),p_area:area,p_city:city,p_date:v.date,p_time:v.time,p_end_time:v.end||'',p_game:v.game,p_blinds:v.blinds.trim(),p_min:Math.max(0,Math.round(+v.minBuy||0)),p_max:Math.max(0,Math.round(+v.maxBuy||0)),p_seats:Math.min(12,Math.max(2,Math.round(+v.seats||8))),p_address:v.address.trim(),p_notes:v.notes.trim()});
+  busy=false;location.hash='t-'+id;toast('השולחן נפתח. עכשיו שלח הזמנה לחבר׳ה.')}
+ catch(x){busy=false;oops(x)}
+});
+
+render(true);
+if(ME){refresh();schedule()}
+}
+</script>
+</body>
+</html>
