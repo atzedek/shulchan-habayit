@@ -36,7 +36,7 @@ header{background:linear-gradient(rgba(8,40,28,.35),rgba(8,40,28,.55)),url(/img/
 .hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:14px}
 .ill{display:block;width:min(240px,70%);height:auto;margin:0 auto 8px;border-radius:12px}
 nav{display:flex;gap:4px;padding-top:10px}nav[hidden]{display:none}
-nav a{flex:1;text-align:center;color:#dbe8e0;text-decoration:none;padding:12px 4px;border-radius:14px 14px 0 0;font-weight:700;font-size:15px}
+nav a{position:relative;flex:1;text-align:center;color:#dbe8e0;text-decoration:none;padding:12px 4px;border-radius:14px 14px 0 0;font-weight:700;font-size:15px}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
 .status{font-size:13px;color:var(--mute);padding:10px 0 0}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;color:inherit;text-decoration:none}
@@ -79,6 +79,8 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5
 details summary{cursor:pointer;font-weight:700;padding:8px 0}
 #toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:auto;max-width:480px;background:#13201a;color:#fff;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;z-index:9}
 #toast.on{opacity:1}
+.badge{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;margin-inline-start:6px;border-radius:10px;background:#c8243a;color:#fff;font-size:12px;font-weight:800;vertical-align:middle}.badge[hidden]{display:none}nav .badge{position:absolute;top:2px;inset-inline-end:2px;margin:0}
+.btn.wa{background:#1f9e55;color:#fff}
 </style>
 </head>
 <body>
@@ -86,7 +88,7 @@ details summary{cursor:pointer;font-weight:700;padding:8px 0}
 <div class="top">
 <div><h1><img src="/img/logo-dark.png" alt="שולחן הבית" width="750" height="200"></h1><p>ערבי פוקר בבתים של חברים</p></div>
 </div>
-<nav id="nav"><a href="#near">משחקים באזור</a><a href="#mine">השולחנות שלי</a><a href="#new">+ שולחן חדש</a></nav>
+<nav id="nav"><a href="#near">משחקים באזור</a><a href="#mine">השולחנות שלי<span id="pb" class="badge" hidden></span></a><a href="#new">+ שולחן חדש</a></nav>
 </div></header>
 <main class="wrap"><div class="status" id="status"></div><div id="view"><p class="meta" style="padding:20px 0">טוען…</p></div><div style="height:40px"></div></main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -112,6 +114,9 @@ const REG={
  'דרום':['אשדוד','אשקלון','קריית גת','קריית מלאכי','באר שבע','נתיבות','אופקים','שדרות','דימונה','ערד','אילת']};
 const regionOf=c=>Object.keys(REG).find(r=>REG[r].includes(c))||'';
 const place=t=>t.city?t.city+', '+t.area:t.area;
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);return d.length>=11?d:''};
+const waLink=(p,txt)=>'https://wa.me/'+waNum(p)+'?text='+encodeURIComponent(txt);
+const cleanPhone=v=>String(v||'').replace(/[^0-9+ ()-]/g,'').slice(0,20);
 const nis=n=>Math.round(+n||0).toLocaleString('he-IL')+' ₪';
 const ERR={date_in_past:'התאריך כבר עבר',not_host:'רק המארח יכול לעשות את זה',bad_amount:'סכום לא תקין',too_many:'יותר מדי כניסות לשחקן אחד'};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -149,7 +154,7 @@ const inviteText=t=>'♠ '+t.title+'\n'+when(t.game_date,t.game_time,t.end_time)
 const setText=t=>{const c=calc(t);return 'סיכום '+t.title+' ('+when(t.game_date)+')\n'+(c.tr.length?c.tr.map(([a,b,x])=>a+' מעביר ל'+b+': '+nis(x)).join('\n'):'כולם יצאו מאוזנים.')};
 
 function card(t){const k=+t.taken,s=+t.seats,m=t.my_status;
- const tag=t.is_host?'<span class="tag host">אתה המארח</span>':m==='approved'?'<span class="tag ok">רשום</span>':m==='pending'?'<span class="tag wait">ממתין לאישור</span>':k>=s?'<span class="tag full">מלא</span>':'';
+ const tag=t.is_host?'<span class="tag host">אתה המארח</span>'+(+t.pending>0?` <span class="tag wait">${+t.pending} ממתינים לאישור</span>`:''):m==='approved'?'<span class="tag ok">רשום</span>':m==='pending'?'<span class="tag wait">ממתין לאישור</span>':k>=s?'<span class="tag full">מלא</span>':'';
  return `<a class="card" href="#t-${esc(t.id)}"><div class="row"><span class="when">${esc(when(t.game_date,t.game_time,t.end_time))}</span>${tag}</div>
  <div class="ttl">${esc(t.title)}</div>
  <p class="meta">${esc(place(t))} · ${esc(GAMES[t.game]||'')} · בליינדים ${esc(t.blinds)} · כניסה ${nis(t.min_buy)} עד ${nis(t.max_buy)}</p>
@@ -189,6 +194,7 @@ function newView(){const d=todayS();
  <div class="g2"><div class="f"><label for="f5">משחק</label><select id="f5" name="game">${Object.entries(GAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="f"><label for="f6">בליינדים</label><input id="f6" name="blinds" value="5/10" required maxlength="20"></div></div>
  <div class="g2" style="margin-top:12px"><div class="f"><label for="f7">כניסה מינימלית ₪</label><input id="f7" type="number" name="minBuy" value="200" min="0" max="1000000" inputmode="numeric"></div><div class="f"><label for="f8">כניסה מקסימלית ₪</label><input id="f8" type="number" name="maxBuy" value="600" min="0" max="1000000" inputmode="numeric"></div></div>
  <div class="f"><label for="f9">מספר מקומות, כולל אותך</label><input id="f9" type="number" name="seats" value="8" min="2" max="12" inputmode="numeric"></div>
+ <div class="f"><label for="f12">הטלפון שלך לוואטסאפ</label><input id="f12" name="phone" type="tel" inputmode="tel" maxlength="20" value="${esc(store.get('sh_phone')||'')}" placeholder="050 1234567"><span class="meta">מוצג רק למי שביקש להצטרף, כדי שיוכל לעדכן אותך בוואטסאפ.</span></div>
  <div class="f"><label for="f10">כתובת</label><input id="f10" name="address" maxlength="120" placeholder="רחוב, מספר, עיר"><span class="meta">מוצגת רק לשחקנים שאישרת.</span></div>
  <div class="f"><label for="f11">הערות לשחקנים</label><textarea id="f11" name="notes" rows="3" maxlength="300" placeholder="חניה, אוכל, קוד לשער"></textarea></div>
  <button class="btn">פתח את השולחן</button></form>`}
@@ -205,7 +211,7 @@ function tableView(id){
  <div class="facts"><div class="fact"><b>${esc(t.blinds)}</b><span>בליינדים</span></div><div class="fact"><b>${esc(GAMES[t.game]||'')}</b><span>משחק</span></div><div class="fact"><b class="money">${nis(t.min_buy)} עד ${nis(t.max_buy)}</b><span>כניסה</span></div><div class="fact"><b>${k} מתוך ${s}</b><span>מקומות תפוסים</span></div></div>
  <div class="bar"><i style="width:${Math.min(100,k/s*100)}%"></i></div></section>`;
  if(!host)h+='<section class="card">'+(!m?(k>=s?'<p><b>השולחן מלא.</b> אפשר להיכנס לרשימת ההמתנה.</p><button class="btn alt" data-act="join">בקש מקום בהמתנה</button>':'<button class="btn" data-act="join">בקש להצטרף</button>')
-  :m==='pending'?'<p><b>הבקשה שלך נשלחה.</b> המארח יאשר בקרוב.</p><button class="btn alt sm" data-act="leave">בטל בקשה</button>'
+  :m==='pending'?'<p><b>הבקשה שלך נשלחה.</b> המארח יאשר בקרוב.</p>'+(waNum(t.host_phone)?`<p class="meta">כדי שהמארח יראה את הבקשה מהר, אפשר לעדכן אותו בוואטסאפ.</p><div class="row" style="margin-top:8px"><a class="btn wa sm" href="${esc(waLink(t.host_phone,'היי '+t.host_name+', ביקשתי להצטרף לשולחן "'+t.title+'" ('+when(t.game_date,t.game_time)+'). אשמח שתאשר: '+link(t.id)))}" target="_blank" rel="noopener">עדכן את המארח בוואטסאפ</a><button class="btn alt sm" data-act="leave">בטל בקשה</button></div>`:'<button class="btn alt sm" data-act="leave">בטל בקשה</button>')
   :m==='approved'?'<p><b>אתה רשום לשולחן.</b></p><button class="btn alt sm" data-act="leave">לא אגיע</button>'
   :'<p class="meta">המארח לא אישר את הבקשה הפעם.</p>')+'</section>';
  h+='<section class="card"><h3>איפה</h3>'+(inG?(t.address?`<p class="addr">${esc(t.address)}</p><p><a class="btn alt sm" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a></p>`:'<p class="meta">המארח עוד לא הוסיף כתובת.</p>')+(t.notes?`<p class="meta">${esc(t.notes)}</p>`:''):'<p class="meta">הכתובת והפרטים המלאים יוצגו אחרי שהמארח יאשר אותך.</p>')+'</section>';
@@ -214,6 +220,7 @@ function tableView(id){
  else if(!host&&t.pending_count>0)h+=`<p class="meta" style="margin-top:8px">${t.pending_count} ממתינים לאישור המארח</p>`;
  if(host)h+='<form id="gf" class="row" style="margin-top:10px"><input name="g" maxlength="40" placeholder="הוסף אורח לפי שם" aria-label="שם האורח" style="flex:1 1 160px;width:auto"><button class="btn alt sm">הוסף</button></form>';
  h+='</section>';
+ if(host)h+=`<section class="card"><h3>התראה על בקשות</h3><p class="meta">${waNum(t.host_phone)?'מי שמבקש להצטרף יוכל לשלוח לך הודעת וואטסאפ מוכנה למספר הזה.':'הוסף טלפון, ומי שמבקש להצטרף יוכל לשלוח לך הודעת וואטסאפ מוכנה.'}</p><form id="pf" class="row" style="margin-top:8px"><input name="ph" type="tel" inputmode="tel" maxlength="20" value="${esc(t.host_phone||'')}" placeholder="050 1234567" aria-label="הטלפון שלך לוואטסאפ" style="flex:1 1 160px;width:auto"><button class="btn alt sm">שמור</button></form></section>`;
  if(inG){const c=calc(t),step=+t.min_buy||100;
   h+=`<section class="card"><h3>קופה</h3><p class="meta">${host?'כל לחיצה על הפלוס רושמת כניסה. בסוף הערב מזינים כמה כל אחד יצא.':'המארח מעדכן את הקופה.'}</p>`+
   c.L.map(r=>`<div class="lg"><div class="n">${esc(r.name)}<p class="meta">${r.b.length} כניסות · ${nis(r.sum)}</p></div>${host?`<button class="btn sm" data-act="buy" ${D(r.p)} aria-label="כניסה נוספת ל${esc(r.name)}">+${step}</button><button class="btn alt sm" data-act="unbuy" ${D(r.p)} ${r.b.length?'':'disabled'}>בטל</button><label class="out">יצא עם<input type="number" inputmode="numeric" min="0" data-act="out" ${D(r.p)} value="${r.has?esc(r.p.cash_out):''}"></label>`:`<span class="money">${r.has?'יצא עם '+nis(r.p.cash_out):''}</span>`}</div>`).join('')+
@@ -238,6 +245,8 @@ function render(force){
  $('#nav').hidden=!ME;
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#status').textContent=ME?'מחובר בתור '+ME.name:'';
+ const pc=ME&&LIST?LIST.filter(t=>t.is_host&&t.game_date>=todayS()).reduce((a,t)=>a+(+t.pending||0),0):0;
+ $('#pb').hidden=!pc;$('#pb').textContent=pc;document.title=(pc?'('+pc+') ':'')+'שולחן הבית';
  $('#view').innerHTML=!ME?welcome():v==='table'?tableView(id):v==='mine'?mineView():v==='new'?newView():nearView();
 }
 
@@ -250,7 +259,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!typing())r
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT'||b.disabled)return;
  const a=b.dataset.act,s=b.dataset.s,id=route()[1],t=CUR;
- if(a==='join')act('join_table',{p_table:id},()=>toast('הבקשה נשלחה למארח'));
+ if(a==='join')act('join_table',{p_table:id},()=>toast('הבקשה נשלחה. אפשר לעדכן את המארח בוואטסאפ.'));
  else if(a==='leave')act('leave_table',{p_table:id});
  else if(['approve','decline','remove','unbuy'].includes(a))act('seat_action',{p_seat:s,p_action:a});
  else if(a==='buy')act('seat_action',{p_seat:s,p_action:'buy',p_amount:+t.min_buy||100});
@@ -272,11 +281,12 @@ document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault()
  if(f.id==='reg'){const n=f.n.value.trim();if(!n)return;busy=true;try{ME=await rpc('register',{p_name:n});store.set('sh_me',ME);busy=false;render(true);await refresh();schedule()}catch(x){busy=false;oops(x)}return}
  if(f.id==='code'){const [i,sec]=f.c.value.trim().split('.');busy=true;try{const tmp={id:i,secret:sec,name:''};ME=tmp;await rpc('list_tables',auth());ME=tmp;store.set('sh_me',ME);busy=false;render(true);await refresh();schedule();toast('התחברת. אפשר לעדכן את השם בפרופיל.')}catch(x){ME=null;busy=false;toast('הקוד לא תקין')}return}
  if(f.id==='nm'){const n=f.n.value.trim();if(!n)return;document.activeElement.blur();act('set_name',{p_name:n},()=>{ME.name=n;store.set('sh_me',ME);toast('השם עודכן')});return}
+ if(f.id==='pf'){const ph=cleanPhone(f.ph.value);document.activeElement.blur();act('set_phone',{p_table:route()[1],p_phone:ph},()=>{store.set('sh_phone',ph);toast('הטלפון נשמר')});return}
  if(f.id==='gf'){const n=f.g.value.trim();if(!n)return;document.activeElement.blur();act('add_guest',{p_table:route()[1],p_name:n});return}
  if(f.id!=='nf')return;
  const v=Object.fromEntries(new FormData(f));area=v.area.trim();city=v.city.trim();store.set('sh_area',area);store.set('sh_city',city);
  busy=true;
- try{const id=await rpc('create_table',{...auth(),p_title:v.title.trim(),p_area:area,p_city:city,p_date:v.date,p_time:v.time,p_end_time:v.end||'',p_game:v.game,p_blinds:v.blinds.trim(),p_min:Math.max(0,Math.round(+v.minBuy||0)),p_max:Math.max(0,Math.round(+v.maxBuy||0)),p_seats:Math.min(12,Math.max(2,Math.round(+v.seats||8))),p_address:v.address.trim(),p_notes:v.notes.trim()});
+ try{const id=await rpc('create_table',{...auth(),p_title:v.title.trim(),p_area:area,p_city:city,p_date:v.date,p_time:v.time,p_end_time:v.end||'',p_game:v.game,p_blinds:v.blinds.trim(),p_min:Math.max(0,Math.round(+v.minBuy||0)),p_max:Math.max(0,Math.round(+v.maxBuy||0)),p_seats:Math.min(12,Math.max(2,Math.round(+v.seats||8))),p_address:v.address.trim(),p_notes:v.notes.trim(),p_phone:cleanPhone(v.phone)});store.set('sh_phone',cleanPhone(v.phone));
   busy=false;location.hash='t-'+id;toast('השולחן נפתח. עכשיו שלח הזמנה לחבר׳ה.')}
  catch(x){busy=false;oops(x)}
 });
